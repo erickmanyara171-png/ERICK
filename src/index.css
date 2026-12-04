@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #09090d;
+    color: #f2f1f5;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  }
+}
+
+.font-display {
+  font-family: "Syne", "Plus Jakarta Sans", sans-serif;
+}
+
+.font-mono-num {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Chrome metallic text treatment */
+.chrome-text {
+  background: linear-gradient(
+    135deg,
+    #f2f1f5 0%,
+    #c0c0c8 28%,
+    #7e7e8a 48%,
+    #f2f1f5 66%,
+    #9f9fac 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle metallic sheen hover */
+@keyframes chromeSheen {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.chrome-shimmer {
+  background-image: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(192, 192, 200, 0.14) 48%,
+    rgba(185, 165, 232, 0.16) 52%,
+    transparent 80%
+  );
+  background-size: 200% 100%;
+  transition: background-position 0.6s ease;
+}
+
+.chrome-shimmer:hover {
+  animation: chromeSheen 1.2s ease forwards;
+}
+
+/* Marquee announcement ticker */
+@keyframes tickerScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  display: flex;
+  width: max-content;
+  animation: tickerScroll 28s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ticker {
+    animation: none;
+  }
+  .chrome-shimmer:hover {
+    animation: none;
+  }
+}

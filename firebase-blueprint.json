@@ -1,0 +1,298 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A luxury streetwear garment or accessory in the VODGE TRINITY catalog.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 160, "pattern": "^[a-z0-9\\-]+$" },
+        "category": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "collection": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "priceKsh": { "type": "number" },
+        "compareAtKsh": { "type": "number" },
+        "description": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "images": { "type": "array" },
+        "colors": { "type": "array" },
+        "sizes": { "type": "array" },
+        "stock": { "type": "number" },
+        "label": { "type": "string", "maxLength": 40 },
+        "featured": { "type": "boolean" },
+        "ratingAvg": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "salesCount": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "name",
+        "slug",
+        "category",
+        "collection",
+        "priceKsh",
+        "description",
+        "images",
+        "colors",
+        "sizes",
+        "stock",
+        "featured",
+        "updatedAt"
+      ]
+    },
+    "CategoryMeta": {
+      "title": "CategoryMeta",
+      "description": "Storefront category managed by administrators.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "subtitle": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "imageUrl": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "orderIndex": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "subtitle", "imageUrl", "orderIndex", "updatedAt"]
+    },
+    "CollectionMeta": {
+      "title": "CollectionMeta",
+      "description": "Metadata and editorial description for a VODGE TRINITY capsule collection.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "tagline": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "description": { "type": "string", "minLength": 5, "maxLength": 600 },
+        "imageUrl": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "orderIndex": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "tagline", "description", "imageUrl", "orderIndex", "updatedAt"]
+    },
+    "DeliveryRegion": {
+      "title": "DeliveryRegion",
+      "description": "Kenyan delivery region with shipping fee and estimated days.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "counties": { "type": "array" },
+        "feeKsh": { "type": "number" },
+        "freeThresholdKsh": { "type": "number" },
+        "estimateText": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "counties", "feeKsh", "freeThresholdKsh", "estimateText", "active", "updatedAt"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Editable homepage campaign copy, announcement banner, promotions, payment flags, and social links.",
+      "type": "object",
+      "properties": {
+        "announcementText": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "heroHeadline": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "heroSubheadline": { "type": "string", "minLength": 2, "maxLength": 260 },
+        "campaignHeadline": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "campaignSubtext": { "type": "string", "minLength": 2, "maxLength": 260 },
+        "promoBannerTitle": { "type": "string", "maxLength": 140 },
+        "promoBannerSubtitle": { "type": "string", "maxLength": 260 },
+        "instagramUrl": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "tiktokUrl": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "pinterestUrl": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "codEnabled": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "announcementText",
+        "heroHeadline",
+        "heroSubheadline",
+        "campaignHeadline",
+        "campaignSubtext",
+        "instagramUrl",
+        "tiktokUrl",
+        "pinterestUrl",
+        "codEnabled",
+        "updatedAt"
+      ]
+    },
+    "DiscountCode": {
+      "title": "DiscountCode",
+      "description": "Promotional discount code managed by store administrators.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 2, "maxLength": 32, "pattern": "^[A-Z0-9_\\-]+$" },
+        "percentOff": { "type": "number" },
+        "active": { "type": "boolean" },
+        "minOrderKsh": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "percentOff", "active", "minOrderKsh", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order record with Kenyan delivery details, tracking, and payment status.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderNumber": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "minLength": 7, "maxLength": 24 },
+        "county": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "town": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "deliveryAddress": { "type": "string", "minLength": 4, "maxLength": 300 },
+        "deliveryRegion": { "type": "string", "maxLength": 100 },
+        "deliveryEstimate": { "type": "string", "maxLength": 120 },
+        "trackingRef": { "type": "string", "maxLength": 120 },
+        "paymentMethod": { "type": "string", "enum": ["mpesa", "visa", "mastercard", "cod"] },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["awaiting_mpesa", "awaiting_card_gateway", "cod_pending", "paid", "failed"]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Order placed",
+            "Payment confirmed",
+            "Processing",
+            "Dispatched",
+            "Out for delivery",
+            "Delivered",
+            "Cancelled"
+          ]
+        },
+        "items": { "type": "array" },
+        "subtotalKsh": { "type": "number" },
+        "discountKsh": { "type": "number" },
+        "shippingKsh": { "type": "number" },
+        "totalKsh": { "type": "number" },
+        "promoCode": { "type": "string", "maxLength": 32 },
+        "paymentReference": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "orderNumber",
+        "userId",
+        "fullName",
+        "email",
+        "phone",
+        "county",
+        "town",
+        "deliveryAddress",
+        "paymentMethod",
+        "paymentStatus",
+        "status",
+        "items",
+        "subtotalKsh",
+        "discountKsh",
+        "shippingKsh",
+        "totalKsh",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Verified purchaser product review and rating.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "rating": { "type": "number" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "comment": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "verifiedPurchase": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "productId",
+        "orderId",
+        "userId",
+        "authorName",
+        "rating",
+        "title",
+        "comment",
+        "verifiedPurchase",
+        "createdAt"
+      ]
+    },
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Authenticated shopper profile, saved delivery addresses, persistent bag, and wishlist.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 160 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 24 },
+        "addresses": { "type": "array" },
+        "wishlistIds": { "type": "array" },
+        "cartItems": { "type": "array" },
+        "recentlyViewedIds": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "wishlistIds", "cartItems", "updatedAt"]
+    },
+    "NewsletterSubscriber": {
+      "title": "NewsletterSubscriber",
+      "description": "Email signup for drop alerts.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "subscribedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "subscribedAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly readable catalog products managed by verified administrators."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/CategoryMeta" },
+      "description": "Storefront categories managed by verified administrators."
+    },
+    "/collections/{collectionId}": {
+      "schema": { "$ref": "#/entities/CollectionMeta" },
+      "description": "Publicly readable brand collections managed by verified administrators."
+    },
+    "/deliveryRegions/{regionId}": {
+      "schema": { "$ref": "#/entities/DeliveryRegion" },
+      "description": "Kenyan delivery regions and fees managed by administrators."
+    },
+    "/siteSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Homepage campaign settings, promotions, social URLs, and announcement banner."
+    },
+    "/discountCodes/{codeId}": {
+      "schema": { "$ref": "#/entities/DiscountCode" },
+      "description": "Promo codes validated individually by document ID and listed only by admins."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders isolated by owner UID or admin privileges."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Verified purchaser product reviews."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Authenticated customer profile, addresses, persistent bag, and wishlist state."
+    },
+    "/newsletter/{subscriberId}": {
+      "schema": { "$ref": "#/entities/NewsletterSubscriber" },
+      "description": "Drop alert subscribers isolated to admin reads."
+    }
+  }
+}
